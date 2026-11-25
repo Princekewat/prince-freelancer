@@ -11,7 +11,7 @@ const teamMembers = [
     name: "Pradeep Nayak",
     position: "full stack devlopment",
     photo:
-      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=85",
+      "/pradeep.jpg",
     alt: "Sample teammate portrait",
   },
   {
