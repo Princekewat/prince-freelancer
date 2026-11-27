@@ -28,6 +28,8 @@ The booking form stores submissions in the `contacts` collection of the `prince_
 4. Restart the app and open `/admin` to sign in. Contact messages are available only after MongoDB is configured.
 5. SMTP settings are optional. If configured, new submissions also send an email notification; a mail delivery failure does not prevent the message from appearing in the admin inbox.
 
+For Vercel deployments, add `MONGODB_URI`, `MONGODB_DB`, `ADMIN_PASSWORD`, and `ADMIN_SESSION_SECRET` under **Project Settings → Environment Variables** for each environment you deploy. Vercel does not read your local `.env.local`; redeploy after changing variables. In MongoDB Atlas, allow the deployment's outbound IP addresses in **Network Access** and ensure the database user has access to the configured database. A missing or unreachable MongoDB connection causes `/api/contact` to return 503.
+
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
 ## Learn More

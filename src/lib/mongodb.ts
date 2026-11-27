@@ -11,9 +11,18 @@ export async function getMongoClient() {
     throw new Error("MONGODB_URI is not configured");
   }
 
-  if (!globalForMongo.mongoClientPromise) {
-    globalForMongo.mongoClientPromise = new MongoClient(uri).connect();
+  let clientPromise = globalForMongo.mongoClientPromise;
+  if (!clientPromise) {
+    clientPromise = new MongoClient(uri).connect();
+    globalForMongo.mongoClientPromise = clientPromise;
   }
 
-  return globalForMongo.mongoClientPromise;
+  try {
+    return await clientPromise;
+  } catch (error) {
+    if (globalForMongo.mongoClientPromise === clientPromise) {
+      globalForMongo.mongoClientPromise = undefined;
+    }
+    throw error;
+  }
 }
