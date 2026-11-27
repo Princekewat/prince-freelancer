@@ -24,6 +24,7 @@ The booking form stores submissions in the `contacts` collection of the `prince_
 
 1. Create a MongoDB Atlas cluster and database user, and allow your app's server IP in Network Access.
 2. Set `MONGODB_URI` and `MONGODB_DB=prince_portfolio` in `.env.local`. Keep database credentials private and do not add `.env.local` to source control.
+   Use the database user's credentials (not your Atlas website login), grant it read/write access to the database, and URL-encode reserved characters in its password. If Atlas reports an authentication error, reset the database user's password and update the URI locally and in Vercel.
 3. Set `ADMIN_PASSWORD` to a private password with at least 12 characters and `ADMIN_SESSION_SECRET` to a random secret with at least 32 characters. Generate a secret with `node -e "console.log(require('node:crypto').randomBytes(32).toString('base64'))"`.
 4. Restart the app and open `/admin` to sign in. Contact messages are available only after MongoDB is configured.
 5. SMTP settings are optional. If configured, new submissions also send an email notification; a mail delivery failure does not prevent the message from appearing in the admin inbox.
