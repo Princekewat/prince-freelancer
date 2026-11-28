@@ -60,11 +60,13 @@ export async function PATCH(request: Request) {
   if (
     !body ||
     typeof body !== "object" ||
-    Array.isArray(body) ||
-    typeof body.id !== "string" ||
-    !ObjectId.isValid(body.id) ||
-    body.status !== "resolved"
+    Array.isArray(body)
   ) {
+    return NextResponse.json({ error: "Invalid message update." }, { status: 400 });
+  }
+
+  const { id, status } = body as Record<string, unknown>;
+  if (typeof id !== "string" || !ObjectId.isValid(id) || status !== "resolved") {
     return NextResponse.json({ error: "Invalid message update." }, { status: 400 });
   }
 
@@ -72,7 +74,7 @@ export async function PATCH(request: Request) {
     const client = await getMongoClient();
     const database = client.db(process.env.MONGODB_DB || "prince_portfolio");
     const result = await database.collection("contacts").updateOne(
-      { _id: new ObjectId(body.id) },
+      { _id: new ObjectId(id) },
       { $set: { status: "resolved", resolvedAt: new Date() } },
     );
 

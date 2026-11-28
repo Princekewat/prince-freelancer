@@ -41,9 +41,13 @@ export async function POST(request: Request) {
       createdAt: new Date(),
     });
 
-    const { SMTP_HOST, SMTP_USER, SMTP_PASS } = process.env;
+    const SMTP_USER = process.env.EMAIL_USER || process.env.SMTP_USER;
+    const SMTP_PASS = process.env.EMAIL_PASS || process.env.SMTP_PASS;
+    const SMTP_HOST =
+      process.env.SMTP_HOST || (SMTP_USER && SMTP_PASS ? "smtp.gmail.com" : undefined);
     const SMTP_PORT = Number(process.env.SMTP_PORT || 587);
     const SMTP_FROM = process.env.SMTP_FROM || SMTP_USER;
+    const CONTACT_EMAIL = process.env.CONTACT_EMAIL || "princerewa2002@gmail.com";
     const smtpValues = [SMTP_HOST, SMTP_USER, SMTP_PASS, SMTP_FROM];
     const smtpConfigured =
       smtpValues.every((value) => value && value.trim()) &&
@@ -54,6 +58,7 @@ export async function POST(request: Request) {
       SMTP_PORT >= 1 &&
       SMTP_PORT <= 65535;
 
+    let emailSent = false;
     if (smtpConfigured) {
       try {
         const transporter = nodemailer.createTransport({
@@ -68,18 +73,24 @@ export async function POST(request: Request) {
 
         await transporter.sendMail({
           from: SMTP_FROM,
-          to: "princerewa2002@gmail.com",
+          to: CONTACT_EMAIL,
           replyTo: contact.email,
           subject: `New portfolio inquiry from ${contact.name.replace(/[\r\n]/g, " ")}`,
           text: `Name: ${contact.name}\nEmail: ${contact.email}\n\n${contact.message}`,
         });
+        emailSent = true;
       } catch (error) {
         console.error("Contact was saved, but email notification failed", error);
       }
+    } else {
+      console.warn("Contact was saved, but email notification is not configured");
     }
 
     return NextResponse.json({
-      message: `Thanks, ${contact.name}! Your message has been received. I'll connect with you soon.`,
+      message: emailSent
+        ? `Thanks, ${contact.name}! Your message has been received. I'll connect with you soon.`
+        : `Thanks, ${contact.name}! Your message was saved, but email delivery could not be confirmed. I'll still see it in the admin inbox.`,
+      emailSent,
     });
   } catch (error) {
     console.error("Failed to save contact message", error);
