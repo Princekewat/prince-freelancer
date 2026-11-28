@@ -37,7 +37,7 @@ export default function Booking() {
       form.reset();
       setStatus({
         type: "success",
-        message: "Thanks for your message! I'll connect with you soon.",
+        message: result.message,
       });
     } catch (error) {
       setStatus({

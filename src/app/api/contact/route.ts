@@ -37,6 +37,7 @@ export async function POST(request: Request) {
     const database = client.db(process.env.MONGODB_DB || "prince_portfolio");
     await database.collection("contacts").insertOne({
       ...contact,
+      status: "pending",
       createdAt: new Date(),
     });
 
@@ -78,7 +79,7 @@ export async function POST(request: Request) {
     }
 
     return NextResponse.json({
-      message: "Thanks for your message! I'll connect with you soon.",
+      message: `Thanks, ${contact.name}! Your message has been received. I'll connect with you soon.`,
     });
   } catch (error) {
     console.error("Failed to save contact message", error);

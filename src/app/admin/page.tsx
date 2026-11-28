@@ -8,6 +8,7 @@ type Contact = {
   email: string;
   message: string;
   createdAt: string;
+  status: "pending" | "resolved";
 };
 
 export default function AdminPage() {
@@ -17,6 +18,7 @@ export default function AdminPage() {
   const [loading, setLoading] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
+  const [resolvingId, setResolvingId] = useState<string | null>(null);
 
   const fetchContacts = useCallback(async () => {
     try {
@@ -87,6 +89,38 @@ export default function AdminPage() {
     setError("");
   }
 
+  async function resolveContact(id: string) {
+    setResolvingId(id);
+    setError("");
+
+    try {
+      const response = await fetch("/api/admin/contacts", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id, status: "resolved" }),
+      });
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.error || "Could not resolve this message.");
+      }
+
+      setContacts((current) =>
+        current.map((contact) =>
+          contact.id === id ? { ...contact, status: "resolved" } : contact,
+        ),
+      );
+    } catch (resolveError) {
+      setError(
+        resolveError instanceof Error
+          ? resolveError.message
+          : "Could not resolve this message.",
+      );
+    } finally {
+      setResolvingId(null);
+    }
+  }
+
   return (
     <main className="admin-page">
       <section className="admin-card">
@@ -141,6 +175,20 @@ export default function AdminPage() {
                       <time dateTime={contact.createdAt}>
                         {new Date(contact.createdAt).toLocaleString()}
                       </time>
+                    </div>
+                    <div className="admin-contact-status">
+                      <span className={`is-${contact.status}`}>
+                        {contact.status === "resolved" ? "Resolved" : "Pending"}
+                      </span>
+                      {contact.status === "pending" && (
+                        <button
+                          type="button"
+                          onClick={() => void resolveContact(contact.id)}
+                          disabled={resolvingId !== null}
+                        >
+                          {resolvingId === contact.id ? "Resolving..." : "Mark resolved"}
+                        </button>
+                      )}
                     </div>
                     <a href={`mailto:${contact.email}`}>{contact.email}</a>
                     <p>{contact.message}</p>

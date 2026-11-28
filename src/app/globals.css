@@ -222,6 +222,43 @@ a {
   font-size: 12px;
 }
 
+.admin-contact-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.admin-contact-status span {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.admin-contact-status .is-pending {
+  color: #fbbf24;
+}
+
+.admin-contact-status .is-resolved {
+  color: #86efac;
+}
+
+.admin-contact-status button {
+  padding: 6px 10px;
+  border: 1px solid rgba(196, 181, 253, 0.4);
+  border-radius: 6px;
+  background: transparent;
+  color: #e7e2f2;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.admin-contact-status button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
 .admin-contact a {
   display: inline-block;
   margin-top: 8px;
