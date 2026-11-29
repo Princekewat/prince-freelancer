@@ -14,40 +14,100 @@ export default function Booking() {
     event.preventDefault();
     const form = event.currentTarget;
     const formData = new FormData(form);
+    const contact = {
+      name: String(formData.get("name") || ""),
+      email: String(formData.get("email") || ""),
+      message: String(formData.get("message") || ""),
+    };
 
     setSubmitting(true);
     setStatus(null);
 
+    let emailSent = false;
+    let emailError = "Email delivery is not configured.";
+    const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY?.trim();
+
+    if (accessKey) {
+      try {
+        const response = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            access_key: accessKey,
+            ...contact,
+            subject: "New portfolio inquiry",
+            from_name: "Portfolio contact form",
+          }),
+        });
+        const result: unknown = await response.json().catch(() => null);
+        const accepted =
+          result !== null &&
+          typeof result === "object" &&
+          "success" in result &&
+          result.success === true;
+
+        if (!response.ok || !accepted) {
+          const providerMessage =
+            result !== null &&
+            typeof result === "object" &&
+            "message" in result &&
+            typeof result.message === "string"
+              ? result.message
+              : "Web3Forms rejected the message. Check the access key and allowed domain.";
+          throw new Error(providerMessage);
+        }
+
+        emailSent = true;
+      } catch (error) {
+        emailError =
+          error instanceof Error ? error.message : "Unable to send your email.";
+      }
+    }
+
+    let saved = false;
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: formData.get("name"),
-          email: formData.get("email"),
-          message: formData.get("message"),
-        }),
+        body: JSON.stringify({ ...contact, storeOnly: true }),
       });
-      const result = await response.json();
-
+      const result: unknown = await response.json().catch(() => null);
       if (!response.ok) {
-        throw new Error(result.error || "Unable to send your message.");
+        const errorMessage =
+          result !== null &&
+          typeof result === "object" &&
+          "error" in result &&
+          typeof result.error === "string"
+            ? result.error
+            : "Your message could not be saved to the admin inbox.";
+        throw new Error(errorMessage);
       }
+      saved = true;
+    } catch (error) {
+      console.error("Unable to save contact submission", error);
+    }
 
+    if (emailSent || saved) {
       form.reset();
       setStatus({
-        type: "success",
-        message: result.message,
+        type: emailSent ? "success" : "error",
+        message: emailSent
+          ? saved
+            ? `Thanks, ${contact.name}! Your message has been sent and saved.`
+            : `Thanks, ${contact.name}! Your email was sent, not be saved to the admin inbox.`
+          : `Your message was saved: ${emailError}`,
       });
-    } catch (error) {
+    } else {
       setStatus({
         type: "error",
-        message:
-          error instanceof Error ? error.message : "Unable to send your message.",
+        message: `Your message could not be sent or saved. ${emailError}`,
       });
-    } finally {
-      setSubmitting(false);
     }
+
+    setSubmitting(false);
   }
 
   return (
