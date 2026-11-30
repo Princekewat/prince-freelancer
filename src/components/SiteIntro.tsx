@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
-const INTRO_DURATION_MS = 15000;
+const INTRO_DURATION_MS = 4000;
 const FLYBY_SOUND_DURATION_MS = 2700;
 
 async function playFlybySound() {

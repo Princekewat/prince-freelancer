@@ -2577,7 +2577,7 @@ a {
 }
 
 .site-intro.is-animating .intro-flying-car {
-  animation: introCarJourney 7.5s ease-in-out infinite;
+  animation: introCarJourney 3s ease-in-out 1 forwards;
 }
 
 .intro-car-trail {
