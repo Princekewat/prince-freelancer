@@ -1,80 +1,53 @@
 "use client";
 
-import { ArrowRight, Code2, Globe2 } from "lucide-react";
+import Image from "next/image";
+import { ArrowRight, Code2 } from "lucide-react";
 import LinkedInIcon from "./LinkedInIcon";
 
 export default function Hero() {
   return (
-    <section
-      className="hero"
-      onPointerMove={(event) => {
-        if (event.pointerType === "touch") return;
-
-        const bounds = event.currentTarget.getBoundingClientRect();
-        event.currentTarget.style.setProperty("--pointer-x", `${event.clientX - bounds.left}px`);
-        event.currentTarget.style.setProperty("--pointer-y", `${event.clientY - bounds.top}px`);
-        event.currentTarget.style.setProperty("--pointer-opacity", "1");
-      }}
-      onPointerLeave={(event) => {
-        event.currentTarget.style.setProperty("--pointer-opacity", "0");
-      }}
-    >
-      <div className="hero-pointer-glow" aria-hidden="true" />
-      <div className="hero-ambient hero-ambient-one" aria-hidden="true" />
-      <div className="hero-ambient hero-ambient-two" aria-hidden="true" />
-      <div className="hero-bubble bubble-large bubble-one" aria-hidden="true" />
-      <div className="hero-bubble bubble-small bubble-two" aria-hidden="true" />
-      <div className="hero-bubble bubble-medium bubble-three" aria-hidden="true" />
-      <div className="hero-bubble bubble-small bubble-four" aria-hidden="true" />
-      <div className="hero-bubble bubble-large bubble-five" aria-hidden="true" />
-      <div className="hero-cursor-dot" aria-hidden="true" />
-
+    <section className="hero">
       <div className="hero-content">
-
         <div className="status">
-          <span className="status-dot"></span>
+          <span className="status-dot" aria-hidden="true"></span>
           Available for freelance work
         </div>
 
         <p className="small-title">
-          HELLO, I am Prince Kewat, a website creator & Freelancer
+          HELLO, I&apos;M PRINCE KEWAT
         </p>
 
-        <h1 className="smalldi">
-           Let&apos;s build something
-           <br/>
-          <span>awesome</span>
+        <h1>
+          I build websites
+          <br />
+          that help you <span>grow.</span>
         </h1>
 
-        <h2 className="herodi">
-          Next.js Developer & Freelancer
-        </h2>
+        <h2>Web developer &amp; freelancer</h2>
 
         <p className="hero-text">
-          I build modern, fast and scalable websites for startups,
-          businesses and personal brands using Next.js, React,
-          TypeScript and modern web technologies.
+          I work with people and small businesses to turn their ideas into
+          clear, reliable websites. From the first conversation to launch,
+          you&apos;ll work directly with me.
         </p>
 
         <div className="hero-buttons">
-
           <a href="#projects" className="primary-btn">
-            View My Work
+            See my work
             <ArrowRight size={18} />
           </a>
 
           <a href="#contact" className="secondary-btn">
-            <Globe2 size={18} />
-            Contact me
+            Let&apos;s talk
           </a>
-
         </div>
 
         <div className="socials">
-
           <a
             href="https://github.com/"
             target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
           >
             <Code2 size={20} />
           </a>
@@ -87,33 +60,23 @@ export default function Hero() {
           >
             <LinkedInIcon />
           </a>
-
         </div>
-
       </div>
 
-      <div className="hero-card">
-
-        <div className="card-glow"></div>
-        <div className="card-grid" aria-hidden="true"></div>
-        <div className="orb orb-one" aria-hidden="true"></div>
-        <div className="orb orb-two" aria-hidden="true"></div>
-
-        <div className="profile-circle">
-          PK
+      <div className="hero-profile">
+        <div className="hero-photo">
+          <Image
+            src="/Software Engineer Coding at His Desk (2).png"
+            alt="Prince Kewat"
+            fill
+            priority
+            sizes="(max-width: 900px) 80vw, 36vw"
+          />
         </div>
-
-        <h3>
-          let is  build something
-          <br />
-          <span>awesome together.</span>
-        </h3>
-
-        <div className="availability">
-          <span></span>
-          Open for projects
-        </div>
-
+        <p className="hero-profile-caption">
+          <strong>Prince Kewat</strong>
+          <span>Web developer, working with clients worldwide</span>
+        </p>
       </div>
     </section>
   );

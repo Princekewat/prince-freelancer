@@ -1,7 +1,6 @@
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import SiteIntro from "@/components/SiteIntro";
 
 export const metadata = {
   title: "Prince Kewat | Full-Stack Developer & Next.js Freelancer",
@@ -29,13 +28,11 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <SiteIntro>
-          <Navbar />
+        <Navbar />
 
-          {children}
+        {children}
 
-          <Footer />
-        </SiteIntro>
+        <Footer />
       </body>
     </html>
   );

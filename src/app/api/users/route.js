@@ -29,7 +29,7 @@ export async function POST(request) {
   try {
     const client = await getMongoClient();
     const users = client
-      .db(process.env.MONGODB_DB || "prince_portfolio")
+      .db(process.env.URI || "prince_portfolio")
       .collection("users");
 
     await users.createIndex({ email: 1 }, { unique: true });

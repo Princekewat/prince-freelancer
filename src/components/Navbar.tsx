@@ -2,9 +2,23 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { Moon, Sun } from "lucide-react";
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const savedTheme = window.localStorage.getItem("site-theme");
+    document.documentElement.dataset.theme =
+      savedTheme === "light" ? "light" : "dark";
+  }, []);
+
+  function toggleTheme() {
+    const currentTheme = document.documentElement.dataset.theme;
+    const nextTheme = currentTheme === "light" ? "dark" : "light";
+    document.documentElement.dataset.theme = nextTheme;
+    window.localStorage.setItem("site-theme", nextTheme);
+  }
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -58,6 +72,18 @@ export default function Navbar() {
       <a href="#contact" className="nav-button">
         Let&apos;s talk
       </a>
+
+      <button
+        className="theme-toggle"
+        type="button"
+        aria-label="Toggle light and dark mode"
+        onClick={toggleTheme}
+      >
+        <Sun className="theme-icon-light" size={17} aria-hidden="true" />
+        <Moon className="theme-icon-dark" size={17} aria-hidden="true" />
+        <span className="theme-label-light">Light</span>
+        <span className="theme-label-dark">Dark</span>
+      </button>
 
       <button
         className={`menu-toggle${menuOpen ? " is-open" : ""}`}

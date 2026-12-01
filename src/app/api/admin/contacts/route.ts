@@ -72,7 +72,7 @@ export async function PATCH(request: Request) {
 
   try {
     const client = await getMongoClient();
-    const database = client.db(process.env.MONGODB_DB || "prince_portfolio");
+    const database = client.db(process.env. || "prince_portfolio");
     const result = await database.collection("contacts").updateOne(
       { _id: new ObjectId(id) },
       { $set: { status: "resolved", resolvedAt: new Date() } },
