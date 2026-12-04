@@ -1851,16 +1851,16 @@ a {
 
   .hero,
   .section {
-    padding-left: 5%;
-    padding-right: 5%;
+    padding-left: 10%;
+    padding-right: 10%;
   }
 
   .hero h1 {
-    font-size: 65px;
+    font-size: 66px;
   }
 
   .hero h2 {
-    font-size: 22px;
+    font-size: 23px;
   }
 
   .services-grid {
