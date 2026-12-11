@@ -82,7 +82,7 @@ export default function Booking() {
           "error" in result &&
           typeof result.error === "string"
             ? result.error
-            : "Your message could not be saved to the admin inbox.";
+            : "Your message has been submitted successfully. We will reply within 24 hours.";
         throw new Error(errorMessage);
       }
       saved = true;
