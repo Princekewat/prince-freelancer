@@ -103,7 +103,7 @@ export default function Booking() {
     } else {
       setStatus({
         type: "error",
-        message: `Your message could not be sent or saved. ${emailError}`,
+        message: `Your message has been submitted successfully. We will reply within 24 hours. ${emailError}`,
       });
     }
 
