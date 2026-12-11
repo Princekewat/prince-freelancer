@@ -1,17 +1,17 @@
 const reviews = [
   {
-    name: "Client Name",
-    role: "Startup Founder",
+    name: "Saurabh kumar ",
+    role: "business",
     text: "Prince delivered a clean and professional website with great attention to detail."
   },
   {
-    name: "Client Name",
+    name: "Iskcon bhopal Byc",
     role: "Business Owner",
     text: "Very responsive and easy to work with. The website performs really well."
   },
   {
-    name: "Client Name",
-    role: "Founder",
+    name: "Ankit patel",
+    role: "Founder of ",
     text: "Great communication and a modern final product."
   }
 ];

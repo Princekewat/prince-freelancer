@@ -96,8 +96,8 @@ export default function Booking() {
         type: emailSent ? "success" : "error",
         message: emailSent
           ? saved
-            ? `Thanks, ${contact.name}! Your message has been sent and saved.`
-            : `Thanks, ${contact.name}! Your email was sent, not be saved to the admin inbox.`
+            ? `Thank you, ${contact.name}! Your message has been submitted successfully. We will reply within 24 hours.`
+            : `Thanks, ${contact.name}! Your email was sent.`
           : `Your message was saved: ${emailError}`,
       });
     } else {

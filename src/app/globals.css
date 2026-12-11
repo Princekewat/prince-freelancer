@@ -2637,7 +2637,7 @@ html[data-theme="light"] .theme-label-dark {
 }
 
 .hero-profile {
-  width: min(100%, 390px);
+  width: min(100%, 560px);
   justify-self: center;
 }
 
@@ -2675,13 +2675,13 @@ html[data-theme="light"] .theme-label-dark {
   }
 
   .hero-profile {
-    width: min(72%, 340px);
+    width: min(92%, 520px);
   }
 }
 
 @media (max-width: 600px) {
   .hero-profile {
-    width: min(82%, 320px);
+    width: min(94%, 460px);
     margin-top: 12px;
   }
 
@@ -2959,21 +2959,37 @@ html[data-theme="light"] .booking-form-actions .secondary-btn {
 }
 
 html[data-theme="light"] .footer {
-  border-top-color: #dfe4dc;
-  background: #e9ece6;
-  color: #252923;
+  border-top-color: #242424;
+  background: #050505;
+  color: #ffffff;
 }
 
 html[data-theme="light"] .footer-links h3,
 html[data-theme="light"] .footer-contact h3 {
-  color: #252923;
+  color: #ffffff;
 }
 
 html[data-theme="light"] .footer-description,
 html[data-theme="light"] .footer-status,
 html[data-theme="light"] .footer-links a,
 html[data-theme="light"] .footer-contact p {
-  color: #535b53;
+  color: #b9add1;
+}
+
+html[data-theme="light"] .footer-middle,
+html[data-theme="light"] .footer-middle p,
+html[data-theme="light"] .footer-journey-link,
+html[data-theme="light"] .footer-bottom {
+  color: #c4b5fd;
+}
+
+html[data-theme="light"] .footer-journey-cta {
+  color: #ffffff;
+}
+
+html[data-theme="light"] .footer-socials a {
+  border-color: #55406e;
+  color: #d8b4fe;
 }
 
 html[data-theme="light"] .mobile-menu {
@@ -3062,8 +3078,38 @@ html:not([data-theme="light"]) .booking::after {
 }
 
 html:not([data-theme="light"]) .footer {
-  border-top-color: #242424;
-  background: #050505;
+  border-top-color: #dfe4dc;
+  background: #e9ece6;
+  color: #252923;
+}
+
+html:not([data-theme="light"]) .footer-logo,
+html:not([data-theme="light"]) .footer-links h3,
+html:not([data-theme="light"]) .footer-contact h3,
+html:not([data-theme="light"]) .footer-journey-cta {
+  color: #252923;
+}
+
+html:not([data-theme="light"]) .footer-description,
+html:not([data-theme="light"]) .footer-status,
+html:not([data-theme="light"]) .footer-links a,
+html:not([data-theme="light"]) .footer-contact p,
+html:not([data-theme="light"]) .footer-middle,
+html:not([data-theme="light"]) .footer-middle p,
+html:not([data-theme="light"]) .footer-journey-link,
+html:not([data-theme="light"]) .footer-bottom {
+  color: #535b53;
+}
+
+html:not([data-theme="light"]) .footer-middle {
+  border-top-color: #dfe4dc;
+  border-bottom-color: #dfe4dc;
+}
+
+html:not([data-theme="light"]) .footer-socials a,
+html:not([data-theme="light"]) .copy-email {
+  border-color: #bdc7b8;
+  color: #37433a;
 }
 
 html:not([data-theme="light"]) .mobile-menu {
