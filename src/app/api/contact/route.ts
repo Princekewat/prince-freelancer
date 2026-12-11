@@ -145,9 +145,9 @@ export async function POST(request: Request) {
 
   const responseMessage = emailSent
     ? saved
-      ? `Thanks, ${contact.name}! Your message has been received. I'll connect with you soon.`
-      : `Thanks, ${contact.name}! Your email was sent, but it could not be saved to the admin inbox.`
-    : `Thanks, ${contact.name}! Your message was saved, but email delivery could not be confirmed. I'll still see it in the admin inbox.`;
+      ? `Thank you, ${contact.name}! Your message has been submitted successfully. We will reply within 24 hours.`
+      : `Thank you, ${contact.name}! Your email was sent. We will reply within 24 hours.`
+    : `Thank you, ${contact.name}! Your message was saved, but email delivery could not be confirmed. I'll still see it in the admin inbox.`;
 
   return NextResponse.json({ message: responseMessage, emailSent, saved });
 }
